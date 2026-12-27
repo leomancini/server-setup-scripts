@@ -196,22 +196,8 @@ app.use(express.json());
 // Serve static files from dist
 app.use(express.static(join(__dirname, "dist")));
 
-// API endpoint for SQLite queries
-app.post("/api/query", (req, res) => {
-  try {
-    const { sql, params = [] } = req.body;
-    const stmt = db.prepare(sql);
-    if (stmt.reader) {
-      const rows = stmt.all(...params);
-      res.json({ rows });
-    } else {
-      const result = stmt.run(...params);
-      res.json({ result });
-    }
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
+// Add API routes here. Write the SQL in this file and pass values as parameters;
+// never run SQL sent by the browser, or anyone could read or change the database.
 
 // SPA fallback
 app.get("*", (req, res) => {
