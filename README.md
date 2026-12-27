@@ -126,4 +126,4 @@ Runs from cron on the 1st of each month. Settings are in `~/.config/check-claude
 ## [check-server-backups.py](https://github.com/leomancini/server-setup-scripts/blob/main/check-server-backups.py)
 #### Email when this month's backup to Google Drive hasn't finished
 
-Runs from cron on the 3rd, 10th, 17th and 24th. The backups are made by a Mac, which notes each finished one in `~/.config/server-backup-last` on the server.
+Runs from cron on the 3rd and 8th. The backups are made by a Mac, which notes each finished one in `~/.config/server-backup-last` on the server.

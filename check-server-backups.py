@@ -48,8 +48,12 @@ if done:
 else:
     subject = "This month's server backup hasn't finished"
     text = f"The last backup of both servers finished on {when}." if when else "No backup of both servers has finished yet."
-    text += ("\n\nYour Home Desk Mac makes these backups and tries again every night at 5am. Check that it's on, online, and that "
-             "Google Drive is running. The details are in ~/Library/Logs/server-backups.log on that Mac.\n\n"
+    if today.day < 7:
+        retry = "It tries at 5am on the 1st to the 7th, so it may still finish by itself."
+    else:
+        retry = "It has stopped trying for this month, so ask Claude Code on that Mac to run it."
+    text += (f"\n\nYour Home Desk Mac makes these backups. {retry} Check that the Mac is on, online, and that Google Drive "
+             "is running. The details are in ~/Library/Logs/server-backups.log on that Mac.\n\n"
              "Your older backups are still in Google Drive.")
 print(subject + "\n\n" + text)
 if not done or "--test" in sys.argv:
