@@ -127,3 +127,8 @@ Runs from cron on the 1st of each month. Settings are in `~/.config/check-claude
 #### Email when this month's backup to Google Drive hasn't finished
 
 Runs from cron on the 3rd and 8th. The backups are made by a Mac, which notes each finished one in `~/.config/server-backup-last` on the server.
+
+## [email-backup-finished.py](https://github.com/leomancini/server-setup-scripts/blob/main/email-backup-finished.py)
+#### Email when a server's monthly backup finishes
+
+Run by the Mac that makes the backups. Who gets each server's email is in `~/.config/server-backup-emails.env` on the server.
