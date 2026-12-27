@@ -95,8 +95,8 @@ def check(settings):
         if state in ("Active", "Legacy"):
             fine.add(model)
         else:
-            when = {"Deprecated": f"stops working {date}", "Retired": f"stopped working {date}"}.get(state, "not on Anthropic's list")
-            problems.setdefault(f"{model}: {when}", []).append(place)
+            when = {"Deprecated": f"It stops working on {date}.", "Retired": f"It stopped working on {date}."}.get(state, "It isn't on Anthropic's list.")
+            problems.setdefault(f"{model}: {when} It's used in:", []).append(place)
     return problems, sorted(fine)
 
 
@@ -117,18 +117,19 @@ def main():
     try:
         problems, fine = check(settings)
     except Exception as error:
-        subject, text = "the claude model check didn't work", f"this month's check failed, so nothing was checked:\n\n{error}"
+        subject, text = "The Claude model check didn't work", f"This month's check failed, so none of your apps were checked. The error was:\n\n{error}"
         failed = True
     else:
         failed = False
-        ok = "still fine: " + ", ".join(fine)
+        ok = "These models are in use and don't need changing: " + ", ".join(fine) + "."
         if problems:
-            subject = "some apps need a new claude model"
-            text = "\n\n".join(f"{title}\n" + "\n".join(f"- {place}" for place in places) for title, places in problems.items())
-            text += f"\n\nask claude code to move these to a current model.\n\n{ok}"
+            subject = "Some of your apps need a new Claude model"
+            text = "Anthropic is retiring some of the Claude models your apps use, or no longer lists them. These need changing:\n\n"
+            text += "\n\n".join(f"{title}\n" + "\n".join(f"- {place}" for place in places) for title, places in problems.items())
+            text += f"\n\nAsk Claude Code to move these to a current model.\n\n{ok}"
         else:
-            subject, text = "your claude models are all fine", ok
-    text += f"\n\n{LIST_URL}"
+            subject, text = "Your Claude models are all fine", "None of the Claude models your apps use are being retired.\n\n" + ok
+    text += f"\n\nAnthropic's retirement list: {LIST_URL}"
     print(subject + "\n\n" + text)
     if mode != "--dry-run" and (failed or problems or mode == "--test"):
         send(settings, subject, text)
