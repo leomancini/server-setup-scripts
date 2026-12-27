@@ -98,3 +98,13 @@
 
 ## [remove-uploaded-react-app.sh](https://github.com/leomancini/server-setup-scripts/blob/main/remove-uploaded-react-app.sh)
 #### Decommission a React app uploaded by [upload-existing-react-app.sh](https://github.com/leomancini/server-setup-scripts/blob/main/upload-existing-react-app.sh)
+
+
+## [check-claude-models.py](https://github.com/leomancini/server-setup-scripts/blob/main/check-claude-models.py)
+#### Email when an app uses a Claude model that is being retired
+
+Runs from cron on the 1st of each month. Settings are in `~/.config/check-claude-models.env` on the server.
+
+1. Read Anthropic's model retirement list
+2. Find the Claude models used in the code on this server and in the GitHub org's repos
+3. Email if any need changing, or if the check itself failed
