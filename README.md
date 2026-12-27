@@ -115,13 +115,14 @@
 9. Create the GitHub repo, set the deploy key secret, and push
 
 ## [check-claude-models.py](https://github.com/leomancini/server-setup-scripts/blob/main/check-claude-models.py)
-#### Email when an app uses a Claude model that is being retired
+#### Email when an app uses a Claude model that is being retired or has a newer version
 
 Runs from cron on the 1st of each month. Settings are in `~/.config/check-claude-models.env` on the server.
 
 1. Read Anthropic's model retirement list
 2. Find the Claude models used in the code on this server and in the GitHub org's repos
-3. Email if any need changing, or if the check itself failed
+3. Look for a newer version in the same family (such as Opus 5.5 to 5.6) and compare the prices
+4. Email if any are being retired or have a newer version, or if the check itself failed
 
 ## [check-server-backups.py](https://github.com/leomancini/server-setup-scripts/blob/main/check-server-backups.py)
 #### Email when this month's backup to Google Drive hasn't finished
