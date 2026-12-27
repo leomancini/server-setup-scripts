@@ -99,6 +99,20 @@
 ## [remove-uploaded-react-app.sh](https://github.com/leomancini/server-setup-scripts/blob/main/remove-uploaded-react-app.sh)
 #### Decommission a React app uploaded by [upload-existing-react-app.sh](https://github.com/leomancini/server-setup-scripts/blob/main/upload-existing-react-app.sh)
 
+-rwxr-xr-x
+100
+## [setup-new-static-site.sh](https://github.com/leomancini/server-setup-scripts/blob/main/setup-new-static-site.sh)
+#### Setup a static HTML site accessible from an Apache VirtualHost domain or subdomain, deployed from GitHub
+
+1. Create root and public html directories for site
+2. Create a basic index.html
+3. Create a VirtualHost config file that points to the public html directory
+4. Enable site in Apache
+5. Reload Apache
+6. Generate SSL certificate with Let's Encrypt
+7. Initialize a bare Git repository with a post-receive hook that checks out main into the html directory
+8. Create a GitHub Actions workflow that pushes to the server on every push to main
+9. Create the GitHub repo, set the deploy key secret, and push
 
 ## [check-claude-models.py](https://github.com/leomancini/server-setup-scripts/blob/main/check-claude-models.py)
 #### Email when an app uses a Claude model that is being retired
